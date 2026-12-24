@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:biome": {
+    "description": {
+      "identifier": "x:the_above"
+    },
+    "components": {
+      "minecraft:tags": {
+        "tags": [
+          "x:the_above"     
+        ]
+      }
+    }
+  }
+}

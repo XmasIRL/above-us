@@ -3,7 +3,7 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "x:move",
-      "materials" : { "default": "entity_alphatest" },
+      "materials" : { "default": "entity_emissive_alpha_one_sided" },
       "textures"  : { "default": "textures/dummy" },
       "geometry"  : { "default": "geometry.billboard" },
       "render_controllers": [ "controller.render.default" ]

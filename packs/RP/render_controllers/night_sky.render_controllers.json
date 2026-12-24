@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.night_sky": {
+      "geometry": "Geometry.default",
+      "materials": [ { "*": "Material.default" } ],
+      "textures": [ "Texture.default" ],
+      "ignore_lighting": true,
+      "light_color_multiplier": 1.0,
+      "part_visibility": [
+        { "*": "q.property('x:is_visible')" }
+      ]
+    }
+  }
+}

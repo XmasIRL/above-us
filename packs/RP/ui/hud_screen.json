@@ -1,0 +1,116 @@
+{
+  "namespace": "hud"
+
+  // "sky_renderer": {
+  //   "type": "panel", 
+  //   "size": [ "100%", "80%" ], 
+  //   "anchor_from": "center", 
+  //   "anchor_to": "center", 
+  //   "controls": [       
+  //     { 
+  //       "debug": {
+  //         "type": "label",
+  //         "offset": [-4, 4],
+  //         "anchor_from": "top_right",
+  //         "anchor_to": "top_right",
+  //         "layer": 9000,
+  //         "text": "#text",
+  //         "bindings": [
+  //           { 
+  //             "binding_type": "view", 
+  //             "source_control_name": "sky_renderer",
+  //             "source_property_name": "(not ((#data - $TAG_NIGHT_SKY_ID) = #data))", 
+  //             "target_property_name": "#visible" 
+  //           },
+  //           { 
+  //             "binding_type": "view", 
+  //             "source_control_name": "sky_renderer",
+  //             "source_property_name": "(#data - $TAG_NIGHT_SKY_ID)", 
+  //             "target_property_name": "#text" 
+  //           }
+  //         ]
+  //       }
+  //     },
+  //     {
+  //       "horse_custom": {
+  //         "type": "custom", 
+  //         "size": [ 120, 120 ], 
+  //         "anchor_from": "center", 
+  //         "anchor_to": "center", 
+  //         "layer": 0,
+  //         "renderer": "live_horse_renderer",
+  //         "bindings": [
+  //           { "binding_name": "#entity_id" },
+  //           { 
+  //             "binding_type": "view", 
+  //             "source_control_name": "sky_renderer",
+  //             "source_property_name": "(not ((#data - $TAG_NIGHT_SKY_ID) = #data))", 
+  //             "target_property_name": "#visible" 
+  //           },
+  //           { 
+  //             "binding_type": "view", 
+  //             "source_control_name": "sky_renderer",
+  //             "source_property_name": "(#data - $TAG_NIGHT_SKY_ID - $z)", 
+  //             "target_property_name": "#entity_id" 
+  //           }
+  //         ]
+  //       }
+  //     }
+  //   ],
+  //   "bindings": [
+  //     {
+  //       "binding_type": "view",
+  //       "source_control_name": "title_ui",
+  //       "source_property_name": "#data",
+  //       "target_property_name": "#data"
+  //     }
+  //   ]
+  // },
+  
+
+  // "title_ui": {
+  //   "type": "panel",
+  //   "size": ["100%", "100%"],
+  //   "property_bag_for_children": { "#data_state": "" },
+  //   "controls": [
+  //     {         
+  //       "state": {
+  //         "type": "panel",
+  //         "size": [0, 0],
+  //         "bindings": [
+  //             { "binding_name": "#hud_title_text_string" },
+  //             { "binding_name": "#hud_title_text_string", "binding_name_override": "#data_state", "binding_condition": "visibility_changed" },
+  //             { "binding_type": "view", "source_property_name": "(not (#hud_title_text_string = #data_state) and not ((#hud_title_text_string - $TAG_HUD) = #hud_title_text_string))", "target_property_name": "#visible" }
+  //         ]
+  //       } 
+  //     },
+  //     { "sky_renderer@hud.sky_renderer": {} }
+  //   ],
+  //   "bindings": [     
+  //     {
+  //         "binding_type": "view",
+  //         "source_control_name": "state",
+  //         "source_property_name": "(#data_state - $TAG_HUD)",
+  //         "target_property_name": "#data"
+  //     }
+  //   ]
+  // },
+
+  // "hud_content": { 
+  //   "modifications": [ { 
+  //     "array_name": "controls", 
+  //     "operation": "insert_front", 
+  //     "value": [
+  //       { "title_ui@hud.title_ui": {} }
+  //     ] 
+  //   } ] 
+  // },
+  
+  // "root_panel/hud_title_text_area": {
+  //   "bindings": [
+  //     { "binding_name": "#hud_title_text_string" },
+  //     { "binding_type": "view", "source_property_name": "((#hud_title_text_string - $TAG_HUD) = #hud_title_text_string)", "target_property_name": "#visible" }
+  //   ]
+  // }
+
+}

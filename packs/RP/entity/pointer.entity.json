@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "x:pointer",
+      "materials" : { "default": "pointer" },
+      "textures"  : { "default": "textures/pointer" },
+      "geometry"  : { "default": "geometry.billboard" },
+      "animations": {
+        "offset": "animation.cursor.offset",
+        "pointer": "animation.pointer"
+      },
+      "scripts": {
+        "animate": [ 
+          "offset",
+          "pointer"
+        ]
+      },
+      "render_controllers": [ "controller.render.default.no_lighting" ]
+    }
+  }
+}

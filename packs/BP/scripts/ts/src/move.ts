@@ -1,12 +1,12 @@
 import { Vector3Utils } from '@minecraft/math';
 import * as mc from '@minecraft/server'
-import { MinecraftItemTypes } from '@minecraft/vanilla-data';
+import { MinecraftEntityTypes, MinecraftItemTypes } from '@minecraft/vanilla-data';
 import { DynamicProperties, EntityEvents, EntityTypes } from 'constants';
 import { generateUUID, printActionBar, run, runInterval } from 'utils';
 
 
 export const MoveType = {
-  moveTo: "move_to",
+  moveTo     : "move_to",
   breakBlock : "break_block",
   placeBlock : "place_block"  
 } as const;
@@ -51,6 +51,26 @@ export function onEntityLoadAfter(event: mc.EntityLoadAfterEvent) {
   }
 }
 
+export function onEntityItemPickupBefore(event: mc.EntityItemPickupBeforeEvent) {
+  if (event.entity.typeId === MinecraftEntityTypes.Player){
+    event.cancel = true;
+  }
+  return event;
+}
+
+export function onEntityItemDropAfter(event: mc.EntityItemDropAfterEvent) {
+  if (event.entity.typeId === MinecraftEntityTypes.Player){
+    event.items.forEach(item => item.remove());
+  }
+}
+
+export function onEntityHurtBefore(event: mc.EntityHurtBeforeEvent) {
+  if (event.damageSource.damagingEntity?.typeId === MinecraftEntityTypes.Player){
+    event.cancel = true;
+  }
+  return event;
+}
+
 export function onPlayerInteractWithBlockAfter(event: mc.PlayerInteractWithBlockBeforeEvent){
 
   if (event.itemStack?.typeId === MinecraftItemTypes.Brush && event.isFirstEvent){
@@ -70,11 +90,11 @@ export function onPlayerInteractWithBlockAfter(event: mc.PlayerInteractWithBlock
           }
         }
       });  
-      event.cancel = true;
     }
     
   }
-
+  
+  event.cancel = true;
   return event;
 }
 
@@ -89,9 +109,9 @@ export function onPlayerInteractWithEntityAfter(event: mc.PlayerInteractWithEnti
       printStr += (event.target.getComponent(mc.EntityComponentTypes.Inventory)?.container.getItem(i)?.typeId.replace('minecraft:','') ?? '#') + ' '
     }
     printActionBar(printStr)
-    event.cancel = true
   }
   
+  event.cancel = true
   return event;
 }
 
@@ -108,16 +128,13 @@ export function onPlayerBreakBlockBefore(event: mc.PlayerBreakBlockBeforeEvent) 
   return event;
 }
 
-
-
-export function onItemStartUseAfter(event:mc.ItemStartUseAfterEvent){
-
+export function onItemUseBefore(event:mc.ItemUseBeforeEvent){
+  event.cancel = true;
   return event;
 }
 
 export function onEntitySpawnAfter(event:mc.EntitySpawnAfterEvent){
 
-  return event;
 }
 
 export function createMove(move: Partial<Move>){

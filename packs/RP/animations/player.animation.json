@@ -6,7 +6,7 @@
 			"bones" : { "root" : {} }
 		},
 
-    "animation.hide": {
+    "animation.player.hide": {
       "loop": "hold_on_last_frame",
 			"override_previous_animation": true,
       "animation_length": 0.5,

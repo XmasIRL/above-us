@@ -1,0 +1,27 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.night_sky.scale": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"root": {
+					"scale": 20
+					// "scale": {
+					// 	"0.0": [0,0,0],
+					// 	"0.5": [20,1,20]
+					// }
+				}
+			}
+		},
+		"animation.night_sky.rotate": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"root": {
+          "rotation": [ "query.property('x:rotate_x')", "query.property('x:rotate_y')", 0.0 ]
+				}
+			}
+		}
+	}
+}

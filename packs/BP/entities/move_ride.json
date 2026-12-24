@@ -1,0 +1,39 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    
+    "description": {
+      "identifier": "x:move_ride",
+      "is_summonable": true
+    },
+
+    "components": {
+      "minecraft:physics": { "has_collision": false, "has_gravity": false },
+      "minecraft:collision_box": { "height": 0.0, "width": 0.0 },
+      "minecraft:custom_hit_test": { "hitboxes": [ { "width": 0.00001, "height": 0.00001, "pivot": [ 0, 10000, 0 ] } ] },
+      "minecraft:knockback_resistance": { "value": 1, "max": 1 },
+      "minecraft:health": { "value": 1, "min": 1 },
+      "minecraft:breathable": { "breathes_water": true, "breathes_lava": true, "breathes_solids": true },
+      "minecraft:type_family": {"family": ["x:move_ride","x"]},
+      "minecraft:rideable": {
+        "family_types": ["player"],
+        "seat_count": 1,
+        "seats": [{"position": [ 0, 0, 0 ]}]
+      },
+      "minecraft:movement": { "value": 0.5, "max": 1 },
+      "minecraft:vertical_movement_action": {"vertical_velocity": 1},
+      "minecraft:free_camera_controlled": {},
+      // "minecraft:environment_sensor": { "triggers": [ { "event": "x:despawn", "filters": { "test": "is_riding", "value": false } } ] },
+      "minecraft:timer": { "time": 1, "looping": true, "time_down_event": { "event": "x:despawn", "filters":  { "test": "rider_count", "value": 0 } } },
+      "minecraft:transient": {}
+    },
+
+    "component_groups": {
+      "x:despawn":{"minecraft:instant_despawn":{}}
+    },
+
+    "events": {
+      "x:despawn":{"add": { "component_groups": [ "x:despawn" ] }}
+    }
+  }
+}

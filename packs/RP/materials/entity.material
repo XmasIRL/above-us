@@ -1,0 +1,35 @@
+{
+  "materials": {
+
+    "version": "1.0.0",
+
+    "no_shading:entity"           :{ "-defines": [ "FANCY" ] },
+    "texture_emissive:entity"     :{ "+defines": [ "USE_EMISSIVE" ] },
+    "transparent_texture:entity"  :{ "+defines": [ "ALPHA_TEST" ] },
+    "animated:entity"             :{ "+defines": [ "USE_UV_ANIM"] },
+    "xray:entity"                 :{ "+states" : [ "DisableDepthTest" ] },
+    "blend:entity"                :{ "+states" : [ "Blending" ] },
+
+    "cursor:entity": {
+      "+defines": [ "ALPHA_TEST", "USE_EMISSIVE" ],
+      "-defines": [ "FANCY", "ENABLE_FOG", "ENABLE_LIGHT" ]
+    },
+
+    "pointer:entity": {
+      "+states" : [ "Blending", "DisableDepthTest", "DisableAlphaWrite", "DisableDepthWrite" ],
+      "+defines": [ "ALPHA_TEST", "USE_EMISSIVE" ],
+      "-defines": [ "FANCY", "ENABLE_FOG", "ENABLE_LIGHT" ]
+    },
+
+    "night_sky:entity_alphatest": {
+      "+defines": [ "ALPHA_TEST" ],
+      "-defines": [ "FANCY", "ENABLE_FOG", "ENABLE_LIGHT" ]
+    },
+    
+    "play_area:entity_alphatest": {
+      "+states" : [ "DisableAlphaWrite", "DisableDepthWrite" ],
+      "+defines": [ "ALPHA_TEST", "USE_EMISSIVE" ],
+      "-defines": [ "FANCY", "ENABLE_FOG", "ENABLE_LIGHT" ]
+    }
+  }
+}

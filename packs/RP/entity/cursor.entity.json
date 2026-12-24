@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "x:cursor",
+      "materials" : { "default": "cursor" },
+      "textures"  : { "default": "textures/cursor" },
+      "geometry"  : { "default": "geometry.cursor" },
+      "animations": {
+        "offset": "animation.cursor.offset",
+        "size": "animation.cursor.size"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size_x = q.property('x:size_x');",
+          "v.size_y = q.property('x:size_y');",
+          "v.size_z = q.property('x:size_z');"
+        ],
+        "animate": [ "offset", "size" ]
+      },
+      "render_controllers": [ "controller.render.default.no_lighting" ]
+    }
+  }
+}

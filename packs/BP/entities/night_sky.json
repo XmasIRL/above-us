@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    
+    "description": {
+      "identifier": "x:night_sky",
+      "is_summonable": true,
+      "properties": {
+        "x:is_visible": {"client_sync": true, "type": "bool", "default": false},
+        "x:rotate_x"  : {"client_sync": true, "type": "float", "default": "(0.0)", "range": [0.0, 360.0]},
+        "x:rotate_y"  : {"client_sync": true, "type": "float", "default": "(0.0)", "range": [0.0, 360.0]}
+      }
+    },
+
+    "components": {
+      "minecraft:physics": { "has_collision": false, "has_gravity": false },
+      "minecraft:collision_box": { "height": 0, "width": 0 },
+      "minecraft:custom_hit_test": { "hitboxes": [ { "width": 0.00001, "height": 0.00001, "pivot": [ 0, 10000, 0 ] } ] },
+      "minecraft:knockback_resistance": { "value": 1, "max": 1 },
+      "minecraft:health": { "value": 1, "min": 1 },
+      "minecraft:breathable": { "breathes_water": true, "breathes_lava": true, "breathes_solids": true },
+      "minecraft:type_family": {"family": ["x:night_sky","x"]},
+      "minecraft:transient": {},
+      "minecraft:despawn": { "despawn_from_distance": {"min_distance": 31}, "min_range_inactivity_timer": 0, "min_range_random_chance": 1 }
+    },
+
+    "component_groups": {
+      "x:despawn":{"minecraft:instant_despawn":{}}
+    },
+
+    "events": {
+      "x:despawn":{"add": { "component_groups": [ "x:despawn" ] }}
+    }
+  }
+}

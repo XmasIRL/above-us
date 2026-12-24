@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "x:night_sky",
+      "materials" : { "default": "night_sky" },
+      "textures"  : { "default": "textures/entity/night_sky" },
+      "geometry"  : { "default": "geometry.nightSky" },
+      "scripts": {
+        // "pre_animation": [
+        //   // "v.rotate_x = q.property('x:rotate_x');",
+        //   // "v.rotate_z = q.property('x:rotate_z');"
+        // ],
+        "animate": ["scale", "rotate"]
+      },
+      "animations": {
+        "scale": "animation.night_sky.scale",
+        "rotate": "animation.night_sky.rotate"
+      },
+      "render_controllers": [ "controller.render.night_sky" ]
+    }
+  }
+}

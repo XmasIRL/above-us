@@ -1,0 +1,35 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.nightSky",
+				"texture_width": 2.5,
+				"texture_height": 2.5,
+				"visible_bounds_width": 189,
+				"visible_bounds_height": 126,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-500, 0, -500],
+							"size": [1000, 0, 1000],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [2.5, 2.5]},
+								"east": {"uv": [0, 0], "uv_size": [2.5, 2.5]},
+								"south": {"uv": [0, 0], "uv_size": [2.5, 2.5]},
+								"west": {"uv": [0, 0], "uv_size": [2.5, 2.5]},
+								"up": {"uv": [2.5, 2.5], "uv_size": [-2.5, -2.5]},
+								"down": {"uv": [2.5, 2.5], "uv_size": [-2.5, -2.5]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

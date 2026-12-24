@@ -14,6 +14,13 @@
     },
 
     "components": {
+
+      "minecraft:rideable": {
+        "family_types": [ "x:cursor" ],
+        "pull_in_entities": true,
+        "seat_count": 1,
+        "seats": [ {"position": [ 0, 60, 0 ]} ]
+      },
         
       "minecraft:behavior.float"                            : { "priority": 0 },
       "minecraft:behavior.hide"                             : { "priority": 0, "duration": 30, "poi_type": "bed",  "speed_multiplier": 0.8 },

@@ -5,6 +5,13 @@
       "geometry": "Geometry.default",
       "materials": [ { "*": "Material.default" } ],
       "textures": [ "Texture.default" ]
+    },
+    "controller.render.default.no_lighting": {
+      "geometry": "Geometry.default",
+      "materials": [ { "*": "Material.default" } ],
+      "textures": [ "Texture.default" ],
+      "ignore_lighting": true,
+      "light_color_multiplier": 1.0
     }
   }
 }
